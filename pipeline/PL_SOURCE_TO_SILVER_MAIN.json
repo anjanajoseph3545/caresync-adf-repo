@@ -135,7 +135,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time) values ('a1',@{item().table_id},'source_to_silver','IN_PROGRESS',SYSUTCDATETIME())",
+											"value": "update ctrl.audit_log set STATUS='Failed', end_time=SYSUTCDATETIME() where adf_run_id =@{pipeline().parameters.adf_run_id} and table_id = @{item().table_id};",
 											"type": "Expression"
 										}
 									}
